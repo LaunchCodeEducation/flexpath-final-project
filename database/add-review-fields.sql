@@ -1,0 +1,2 @@
+ALTER TABLE reviews
+ADD COLUMN city VARCHAR(80) NULL;
