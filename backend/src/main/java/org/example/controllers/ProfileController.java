@@ -12,6 +12,7 @@ import java.util.List;
 /**
  * Controller for the profile of the currently logged in user.
  */
+@CrossOrigin
 @RestController
 @RequestMapping("/api/profile")
 @PreAuthorize("isAuthenticated()")

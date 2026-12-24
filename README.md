@@ -1,5 +1,68 @@
 # flexpath-final-project
 
+# Dine Diary
+
+Dine Diary is a restaurant review app built with React, Spring Boot, and MySQL. Users can write reviews, organize them into collections, and choose whether each is public or private.
+
+## Run locally on Windows
+
+You need Java 17, Maven, Node.js with npm, and MySQL.
+
+### 1. Set up MySQL
+
+Open the MySQL command-line client from the project root. Run these files in order on a fresh database for this project. The first script recreates the starter user and role tables.
+
+```text
+source database/create-database.sql
+source database/create-reviews.sql
+source database/add-review-fields.sql
+source database/add-review-rating.sql
+source database/update-reviews.sql
+```
+
+The last script also creates the collection tables. Five fictional restaurant reviews are included.
+
+### 2. Start the backend
+
+From the project root in PowerShell:
+
+```powershell
+$env:SPRING_DATASOURCE_PASSWORD = ([pscredential]::new('root', (Read-Host 'MySQL root password' -AsSecureString))).GetNetworkCredential().Password
+mvn -f backend/pom.xml spring-boot:run
+```
+
+The backend runs on port 8080. Keep this terminal open.
+
+### 3. Start the frontend
+
+In a second PowerShell terminal at the project root:
+
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+Open the Local link Vite prints. Register a local account to try creating a review and a collection.
+
+## Tests and coverage
+
+From the project root, run the backend tests and generate the JaCoCo report:
+
+```powershell
+mvn -f backend/pom.xml org.jacoco:jacoco-maven-plugin:0.8.13:prepare-agent test org.jacoco:jacoco-maven-plugin:0.8.13:report
+```
+
+The report is at `backend/target/site/jacoco/index.html`.
+
+From the `frontend` folder, run:
+
+```powershell
+npm.cmd test -- --coverage --runInBand
+```
+
+The latest reports showed 54.4% backend line coverage and 62.46% frontend line coverage.
+
 ## Overview
 
 This is the final project for the FlexPath program.  The project is a full-stack application that will allow users to create, curate, and retrieve items and groupings of items.  The application includes a SQL database, a backend RESTful API built with Spring Boot and a frontend application built with React.
